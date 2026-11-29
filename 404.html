@@ -8,14 +8,52 @@ robots: "noindex, follow"
 sitemap: false
 ---
 
+<script>
+  // Send old and mistyped addresses to the page they meant. GitHub Pages has no
+  // server-side redirects, so this runs before the page renders.
+  (function () {
+    var MOVED = {
+      "/cv/": "/cv.html",
+      "/directory/": "/status/directory/",
+      "/news/": "/blog/",
+      "/blog/2019/eclipse2019/": "/blog/eclipse-coronal-polarization/",
+      "/blog/2020/eclipse2019/": "/blog/eclipse-coronal-polarization/",
+      "/blog/2024/enkf/": "/blog/ensemble-kalman-sft/",
+      "/blog/2025/softwares/": "/blog/softwares-2025/",
+      "/sky.html": "/heliofleet/sky.html",
+      "/help.html": "/heliofleet/help.html",
+      "/methods.html": "/heliofleet/methods.html",
+      "/connect.html": "/heliofield/connect.html",
+      "/spaceweather.html": "/heliofield/spaceweather.html",
+      "/series.html": "/heliofield/series.html",
+      "/guide.html": "/heliofield/guide.html",
+      "/observations.html": "/heliofield/observations.html"
+    };
+    // Whole folders that moved under a project site
+    var PREFIXES = [["/_autosummary/", "/SFT2D/_autosummary/"], ["/notebooks/", "/SFT2D/notebooks/"]];
+
+    var path = decodeURIComponent(location.pathname);
+    // Punctuation pasted into a link along with the address, e.g. "/heliofleet-mcp/):"
+    var clean = path.replace(/[)\]}>'"`.,:;!?\s]+$/, "");
+    if (clean && clean !== path && !/\/$/.test(clean) && !/\.\w+$/.test(clean)) clean += "/";
+    var target = MOVED[clean] || MOVED[clean + "/"] || null;
+    if (!target) {
+      for (var i = 0; i < PREFIXES.length; i++) {
+        if (clean.indexOf(PREFIXES[i][0]) === 0) { target = PREFIXES[i][1] + clean.slice(PREFIXES[i][0].length); break; }
+      }
+    }
+    if (!target && clean !== path) target = clean;
+    if (target && target !== location.pathname) location.replace(target + location.search + location.hash);
+  })();
+</script>
+
 <section class="content-section nm-panel error-container">
     <div class="solar-orbit" aria-hidden="true"></div>
 
     <p class="error-code" aria-hidden="true">404</p>
     <h1 class="error-title">This page doesn&rsquo;t exist</h1>
     <p class="error-message">
-        The address you followed has moved, or was never here. The links in the sidebar
-        will take you to the rest of the site.
+        The address you followed has moved, or was never here. One of these is probably what you were looking for.
     </p>
 
     <div class="error-actions">
@@ -23,4 +61,14 @@ sitemap: false
         <a href="/blog/" class="btn-secondary-action"><i class="fas fa-feather-alt" aria-hidden="true"></i> Articles</a>
         <a href="/publications/" class="btn-secondary-action"><i class="fas fa-book-open" aria-hidden="true"></i> Publications</a>
     </div>
+
+    <h2 class="error-subtitle">Tools and data</h2>
+    <ul class="error-links">
+        <li><a href="https://sr-dash.github.io/heliofleet/">HelioFleet</a>: spacecraft positions around the Sun and Earth since 2010</li>
+        <li><a href="https://sr-dash.github.io/heliofield/">HelioField</a>: the Sun&rsquo;s coronal magnetic field in 3D, updated daily</li>
+        <li><a href="https://sr-dash.github.io/awesome-heliophysics/">Awesome Heliophysics</a>: data, software and models for the Sun and space weather</li>
+        <li><a href="https://sr-dash.github.io/heliofleet-mcp/">heliofleet-mcp</a>: HelioFleet and HelioField for automated agents and Python</li>
+        <li><a href="https://sr-dash.github.io/status/">Pipeline status</a>: the daily data pipelines behind these sites</li>
+        <li><a href="/software/">All software</a></li>
+    </ul>
 </section>
