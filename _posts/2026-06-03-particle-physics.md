@@ -4,6 +4,8 @@ title: "A Quick Refresher on Hadrons: Nucleons, Baryons, Mesons, and Antibaryons
 date: 2026-06-03
 category: concepts
 tags: [Quarks, Baryons, Mesons, Standard Model, Nuclear Physics]
+seo_title: "Hadrons Refresher: Baryons, Mesons and Quarks"
+description: "A short revision guide to hadrons and their quark content (nucleons, baryons, mesons and antibaryons) for undergraduate particle physics."
 excerpt: "A concise review of hadrons and their quark compositions, designed as a quick revision guide for undergraduate particle physics examinations."
 ---
 

@@ -4,6 +4,8 @@ title: "Ensemble Kalman Filter Data Assimilation in Solar Physics: Inferring Sur
 date: 2026-05-27
 category: research
 tags: [Data Assimilation, Ensemble Kalman Filter, Surface Flux Transport, Inverse Problems, Applied Mathematics]
+seo_title: "Ensemble Kalman Filter for Solar Surface Flows"
+description: "An Ensemble Kalman Filter coupled to a surface flux transport model recovers the Sun's meridional flow from magnetic observations alone."
 excerpt: "How an Ensemble Kalman Filter coupled to a Surface Flux Transport model recovers the Sun's unobservable plasma flows from magnetic tracers alone, and where the same inverse-problem machinery applies beyond solar physics."
 ---
 

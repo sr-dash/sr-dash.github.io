@@ -4,6 +4,8 @@ title: "Predicting the Solar Corona: Physics-Based Extrapolations and Forward-Mo
 date: 2026-05-27
 category: research
 tags: [Solar Eclipse, Coronal Magnetism, PFSS Modeling, Polarization, Stokes Parameters]
+seo_title: "Predicting the 2019 Eclipse Corona and Its Polarization"
+description: "Flux transport and PFSS models forecast the corona of the 2019 July 2 eclipse, and forward models give the Fe XIV green-line polarization."
 excerpt: "Coupling Surface Flux Transport with PFSS extrapolation to forecast the coronal structure of the 2019 July 2 total eclipse, and forward-modeling the Fe XIV green-line polarization it should produce."
 ---
 

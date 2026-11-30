@@ -4,6 +4,8 @@ title: "A Working Git Reference for Researchers"
 date: 2026-05-29
 category: methods
 tags: [Git, Version Control, Research Workflow, Command Line]
+seo_title: "A Working Git Reference for Researchers"
+description: "The Git commands that come up in research work, by task: staging, stashing, branching, rebasing, reading history and recovering from mistakes."
 excerpt: "A task-organised reference of the Git commands that come up in day-to-day research work: staging, stashing, branching, rebasing, inspecting history, and recovering from mistakes."
 ---
 

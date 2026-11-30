@@ -4,6 +4,8 @@ title: "Measuring Magnetic Fields in the Solar Corona: From Stokes Polarimetry t
 date: 2026-03-27
 category: concepts
 tags: [Coronal Magnetism, Fe XIII, Stokes Parameters, Zeeman Effect, CryoNIRSP, DKIST, Polarimetry]
+seo_title: "Measuring Coronal Magnetic Fields with Stokes Polarimetry"
+description: "How faint coronal polarization in the Fe XIII 1074.7 nm line becomes maps of magnetic field strength through spectropolarimetry and inversions."
 excerpt: "How solar physicists transform faint coronal polarization signals into quantitative maps of magnetic field strength using spectropolarimetry, inversion techniques, and the Fe XIII 1074.7 nm forbidden emission line."
 ---
 The solar corona is one of the most magnetically dominated environments in the Solar System. Coronal magnetic fields guide plasma flows, power solar eruptions, and ultimately drive space weather throughout the heliosphere.

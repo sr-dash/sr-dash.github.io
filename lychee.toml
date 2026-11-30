@@ -28,7 +28,8 @@ accept_timeouts = true
 # 405: NASA ADS answers HEAD with "Method Not Allowed" though the page exists.
 # 202: the ADS search endpoint answers asynchronously.
 # 403/429: publisher rate limiting and bot filtering.
-accept = [200, 202, 206, 403, 405, 429]
+# 503: GitHub file pages sometimes answer the checker with "Service Unavailable".
+accept = [200, 202, 206, 403, 405, 429, 503]
 
 exclude = [
     # LinkedIn answers automated requests with its own 999 status.

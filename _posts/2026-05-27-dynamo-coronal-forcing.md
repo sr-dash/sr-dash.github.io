@@ -4,6 +4,8 @@ title: "Long-Term Solar Forcing: Linking the Interior Dynamo to Coronal Structur
 date: 2026-05-27
 category: research
 tags: [Solar Dynamo, Open Solar Flux, Cosmic Rays, Space Climate, MHD Modeling]
+seo_title: "Solar Dynamo, Coronal Structure and Cosmic Rays"
+description: "Coupling a stochastic dynamo model to PFSS extrapolations to follow how centuries of solar activity change open flux and the cosmic-ray shield."
 excerpt: "Coupling a stochastically forced dynamo model to PFSS extrapolations to trace how centuries of solar activity reshape coronal topology, open flux, and the heliosphere's cosmic ray shield."
 ---
 

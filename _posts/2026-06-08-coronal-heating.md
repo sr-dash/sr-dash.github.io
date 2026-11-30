@@ -4,6 +4,8 @@ title: "The Coronal Heating Problem: Why Is the Sun's Atmosphere Hotter Than Its
 date: 2026-06-08
 category: concepts
 tags: [Sun, Corona, MHD, Alfvén Waves, Magnetic Reconnection, Parker Solar Probe, DKIST]
+seo_title: "The Coronal Heating Problem, Explained"
+description: "Why the solar corona reaches millions of degrees while the surface is about 5800 K, and the wave and nanoflare ideas that try to explain it."
 excerpt: "Exploring one of the longest-standing mysteries in astrophysics: why the solar corona reaches millions of degrees while the visible surface remains comparatively cool."
 ---
 One of the most enduring mysteries in modern astrophysics centers on a striking thermodynamic contradiction:

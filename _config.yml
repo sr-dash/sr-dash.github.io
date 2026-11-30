@@ -44,6 +44,13 @@ defaults:
       needs_code: true
       og_type: article
       schema_type: BlogPosting
+  # The course .md files are fragments the teaching page fetches and renders; GitHub Pages
+  # also publishes each as a bare page. Keep those out of search results and the sitemap.
+  - scope:
+      path: "courses"
+    values:
+      sitemap: false
+      robots: "noindex, follow"
 
 # This structures clean URLs for your individual posts (e.g., /blog/post-title/)
 permalink: /blog/:title/

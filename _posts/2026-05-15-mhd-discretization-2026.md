@@ -4,6 +4,8 @@ title: "Discretizing the Magnetic Induction Equation"
 date: 2026-05-15
 category: methods
 tags: [MHD, Numerical Schemes, Finite Difference, Surface Flux Transport, Linux HPC]
+seo_title: "Discretizing the Magnetic Induction Equation"
+description: "From the induction equation to a finite-difference scheme for radial field evolution on a spherical shell, with the CFL limits on the timestep."
 excerpt: "From the vector induction equation to a working finite-difference scheme for radial field evolution on a spherical shell, including the CFL stability limits that constrain the timestep."
 ---
 

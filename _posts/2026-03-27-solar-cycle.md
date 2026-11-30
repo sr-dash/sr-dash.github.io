@@ -4,6 +4,8 @@ title: "The Solar Cycle and Sunspots: Understanding the Sun's 11-Year Magnetic H
 date: 2026-03-27
 category: concepts
 tags: [Sunspots, Solar Cycle, Solar Dynamo, MHD, Space Weather, Magnetism]
+seo_title: "The Solar Cycle and Sunspots, Explained"
+description: "How the solar dynamo drives the 11-year sunspot cycle, why the polar field reverses, and what the cycle means for space weather."
 excerpt: "Explore how the Sun's magnetic dynamo drives the 11-year solar cycle, produces sunspots, and shapes space weather throughout the Solar System."
 ---
 The 11-year solar cycle, often called the **Schwabe Cycle**, is the fundamental heartbeat of our star.

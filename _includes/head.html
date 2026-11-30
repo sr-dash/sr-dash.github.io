@@ -4,6 +4,7 @@
 
   Front matter this reads:
     page_title       full <title> text
+    seo_title        posts: short <title> (the headline stays in og:title)
     description      meta description
     keywords         meta keywords
     og_title         defaults to page_title
@@ -19,14 +20,20 @@
 {%- endcomment -%}
 
 {%- comment -%} Posts supply title/excerpt rather than page_title/description. {%- endcomment -%}
+{%- assign full_title = page.title | append: ' | Dr. Soumyaranjan Dash' -%}
 {%- if page.page_title -%}
   {%- assign doc_title = page.page_title -%}
+{%- elsif page.seo_title -%}
+  {%- comment -%} Search results show about 60 characters; social cards keep the full headline. {%- endcomment -%}
+  {%- assign doc_title = page.seo_title | append: ' | S. Dash' -%}
+  {%- if doc_title.size > 62 -%}{%- assign doc_title = page.seo_title -%}{%- endif -%}
 {%- else -%}
-  {%- assign doc_title = page.title | append: ' | Dr. Soumyaranjan Dash' -%}
+  {%- assign doc_title = full_title -%}
 {%- endif -%}
 {%- assign doc_description = page.description | default: page.excerpt | strip_html | strip_newlines | strip | truncate: 300 -%}
 
-{%- assign og_title = page.og_title | default: doc_title -%}
+{%- if page.seo_title -%}{%- assign og_default = full_title -%}{%- else -%}{%- assign og_default = doc_title -%}{%- endif -%}
+{%- assign og_title = page.og_title | default: og_default -%}
 {%- assign og_description = page.og_description | default: doc_description -%}
 {%- assign tw_title = page.twitter_title | default: og_title -%}
 {%- assign tw_description = page.twitter_description | default: og_description -%}
