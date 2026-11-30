@@ -1,0 +1,24 @@
+# Soumyaranjan Dash
+
+> Solar physicist and Brinson Postdoctoral Fellow at the National Solar Observatory (DKIST, coronal magnetism, surface flux transport). This site is the hub for his publications, articles and open-source heliophysics tools. Each tool below has its own site and its own llms.txt with the details.
+
+Home: https://sr-dash.github.io/
+Publications: https://sr-dash.github.io/publications/
+Software: https://sr-dash.github.io/software/
+Research: https://sr-dash.github.io/research.html
+Articles: https://sr-dash.github.io/blog/
+ORCID: https://orcid.org/0000-0003-0103-6569
+
+## Tools and data
+
+- [HelioFleet](https://sr-dash.github.io/heliofleet/): where heliophysics spacecraft (Parker Solar Probe, Solar Orbiter, STEREO-A, SDO, SOHO, Aditya-L1 and others) are on any date since 2010, their viewing geometry and alignments, and coordinated observations. Details: https://sr-dash.github.io/heliofleet/llms.txt
+- [HelioField](https://sr-dash.github.io/heliofield/): the Sun's coronal magnetic field in 3D for any date since 2010 (PFSS and Schatten current sheet), spacecraft magnetic connectivity, a daily solar-wind outlook and the solar-cycle series. Details: https://sr-dash.github.io/heliofield/llms.txt
+- [heliofleet-mcp](https://sr-dash.github.io/heliofleet-mcp/): HelioFleet and HelioField as an MCP server, a JSON command line and a Python package (`uvx heliofleet-mcp`). Details: https://sr-dash.github.io/heliofleet-mcp/llms.txt
+- [Awesome Heliophysics](https://sr-dash.github.io/awesome-heliophysics/): a curated, link-checked list of data, software, models and services for the Sun and space weather. Details: https://sr-dash.github.io/awesome-heliophysics/llms.txt
+- [SFT2D](https://sr-dash.github.io/SFT2D/): a 2D surface flux transport model of the Sun's photospheric magnetic field.
+- [CryoNIRSP Viewer](https://sr-dash.github.io/cryonirsp-viewer/): an explorer for DKIST Cryo-NIRSP observations and pointings.
+- [Pipeline status](https://sr-dash.github.io/status/): hourly checks of these sites and the daily data pipelines behind them (status.json for machines).
+
+## Citing
+
+Each tool has a Zenodo DOI on its site and in its repository's CITATION.cff. Source code: https://github.com/sr-dash

@@ -69,6 +69,47 @@
   # Zenodo concept DOI: always resolves to the latest release.
   doi: 10.5281/zenodo.23487231
 
+- id: heliofleet-mcp
+  title: heliofleet-mcp
+  icon: fas fa-plug
+  featured: false
+  description: >-
+    HelioFleet and HelioField as an MCP server, a JSON command line and a
+    Python package: spacecraft positions, alignments, connectivity and
+    coordinated observations for automated agents and scripts.
+  demo:
+    url: https://sr-dash.github.io/heliofleet-mcp/
+    label: Read the Docs
+  repo: https://github.com/sr-dash/heliofleet-mcp
+  # Zenodo concept DOI: always resolves to the latest release.
+  doi: 10.5281/zenodo.24409982
+
+- id: awesome-heliophysics
+  title: Awesome Heliophysics
+  icon: fas fa-list-check
+  featured: false
+  description: >-
+    A curated, link-checked list of data, software, models and services for
+    the Sun and space weather, searchable by section, with an open
+    suggestion form.
+  demo:
+    url: https://sr-dash.github.io/awesome-heliophysics/
+    label: Browse the List
+  repo: https://github.com/sr-dash/awesome-heliophysics
+
+- id: status
+  title: Pipeline Status
+  icon: fas fa-heart-pulse
+  featured: false
+  description: >-
+    An hourly status page for these sites and their daily data pipelines,
+    built on GitHub Actions alone, with a directory of open-source status
+    pages.
+  demo:
+    url: https://sr-dash.github.io/status/
+    label: View Status
+  repo: https://github.com/sr-dash/status
+
 - id: papermanager
   title: PaperManager
   icon: fas fa-book-bookmark
