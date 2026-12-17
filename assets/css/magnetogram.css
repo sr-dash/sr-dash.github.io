@@ -924,6 +924,36 @@ html { scroll-padding-top: 84px; }
     color: var(--pos); background: var(--pos-wash); border-color: var(--pos-edge);
 }
 
+/* Older updates fold away under the latest few on the home page. */
+.news-older { margin-top: 1.1rem; }
+.news-older > summary {
+    cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .45rem;
+    font-family: var(--font-mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted); padding: .3rem 0; min-height: 24px;
+}
+.news-older > summary::-webkit-details-marker { display: none; }
+.news-older > summary::before {
+    content: ""; width: .45em; height: .45em; border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .2s;
+}
+.news-older[open] > summary::before { transform: rotate(45deg); }
+.news-older > summary:hover,
+.news-older > summary:focus-visible { color: var(--ink); }
+.news-older > .timeline-stream { margin-top: .9rem; }
+@media (prefers-reduced-motion: reduce) { .news-older > summary::before { transition: none; } }
+
+/* Research page: meetings, newest first, each with its abstracts. */
+.meeting-list { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 1.1rem; }
+.meeting { padding-left: 1rem; border-left: 2px solid var(--neg-edge); }
+.meeting-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; margin: 0 0 .35rem; }
+.meeting-name { font-size: 1.02rem; font-weight: 600; color: var(--ink); margin: 0; }
+.meeting-when { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.meeting-page { font-size: .88rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.meeting-items { margin: 0; padding-left: 1.1em; color: var(--ink-2); font-size: .94rem; line-height: 1.6; }
+.meeting-items a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+.meeting-items a:hover { text-decoration-color: currentColor; }
+.meeting-role { font-family: var(--font-mono); font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-left: .35rem; white-space: nowrap; }
+
 .publications-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .publications-list .pub-item {
     padding: .95rem 0 .95rem 1rem;

@@ -1,0 +1,87 @@
+# Meetings attended, for the "Past conferences and meetings" section of the
+# research page. Rendered by _includes/meetings-list.html in the order below,
+# so keep the newest at the top.
+#
+#   name   The meeting as it is usually cited.
+#   when   Free text shown beside the name ("December 2026", "2023").
+#   place  Optional. Leave it out unless it is certain.
+#   page   Optional link to a page about my part in the meeting.
+#   items  What I presented or co-authored. Either
+#            pub: <ADS bibcode>    title and link come from _data/publications.yml
+#          or, before ADS lists the abstract,
+#            title, role (talk | poster | abstract), code (session number),
+#            and lead (the first author) when that is not me.
+#          Items led by someone else are tagged as co-authored.
+
+- name: AGU Annual Meeting 2026 (AGU26)
+  when: December 2026
+  place: San Francisco
+  page: https://sr-dash.github.io/agu2026/
+  items:
+    - title: "Beyond the Line of Sight: Interpreting DKIST Coronal Polarimetry with Models and Multiple Viewpoints"
+      role: talk
+      code: SH44A-02
+    - title: "When Stokes Signals Trace Different Coronal Structures: Evidence from DKIST and Implications for Magnetometry"
+      role: poster
+      code: SH51D-2454
+      lead: Thomas A. Schad
+
+- name: 57th Meeting of the AAS Solar Physics Division
+  when: "2026"
+  items:
+    - pub: "2026SPD....5730104D"
+    - pub: "2026SPD....5710785D"
+
+- name: AGU Fall Meeting 2025
+  when: December 2025
+  items:
+    - pub: "2025AGUFMSH11E8891P"
+
+- name: 246th Meeting of the American Astronomical Society
+  when: June 2025
+  items:
+    - pub: "2025AAS...24611304S"
+    - pub: "2025AAS...24611001D"
+
+- name: AGU Fall Meeting 2024
+  when: December 2024
+  items:
+    - pub: "2024AGUFMSH01...05P"
+
+- name: 42nd Meeting of the Astronomical Society of India
+  when: "2024"
+  items:
+    - pub: "2024asi..confO..82D"
+    - pub: "2024asi..confP.243D"
+
+- name: AGU Fall Meeting 2023
+  when: December 2023
+  items:
+    - pub: "2023AGUFMSH11B..07D"
+
+- name: 54th Meeting of the AAS Solar Physics Division
+  when: "2023"
+  items:
+    - pub: "2023SPD....5411007D"
+
+- name: SHINE 2023 Workshop
+  when: "2023"
+  items:
+    - pub: "2023shin.confE..64D"
+
+- name: AGU Fall Meeting 2021
+  when: December 2021
+  items:
+    - pub: "2021AGUFMSH15G2085D"
+    - pub: "2021AGUFMSH55D1878P"
+
+- name: AGU Fall Meeting 2020
+  when: December 2020
+  items:
+    - pub: "2020AGUFMSH014..06D"
+    - pub: "2020AGUFMSH041..07P"
+
+- name: IAU Symposium 340, Long-term Datasets for the Understanding of Solar and Stellar Magnetic Cycles
+  when: "2018"
+  items:
+    - pub: "2018IAUS..340...87D"

@@ -12,6 +12,25 @@
 # or the linked repositories. Add to the top of the file as things happen; the
 # home page shows the most recent few and the rest stay here as a record.
 
+- date: "2026-12-16"
+  kind: paper
+  body: >
+    <a href="https://doi.org/10.3847/1538-4357/aec4d0" target="_blank" rel="noopener">Thermodynamic
+    Sensitivity of Coronal Forbidden-line Magnetometry: DKIST/Cryo-NIRSP
+    Spectropolarimetry and Global MHD Modeling</a>, with Tom Schad, published in
+    <i>The Astrophysical Journal</i>
+    (<a href="https://arxiv.org/abs/2612.00196" target="_blank" rel="noopener">arXiv:2612.00196</a>).
+
+- date: "2026-12-10"
+  kind: talk
+  body: >
+    At <b>AGU26</b> in San Francisco: a talk, <i>Beyond the Line of Sight:
+    Interpreting DKIST Coronal Polarimetry with Models and Multiple
+    Viewpoints</i> (SH44A-02), and a poster with Tom Schad, <i>When Stokes
+    Signals Trace Different Coronal Structures</i> (SH51D-2454). Abstracts,
+    a sneak peek and tool demos are on the
+    <a href="https://sr-dash.github.io/agu2026/" target="_blank" rel="noopener">AGU26 page</a>.
+
 - date: "2026-11-03"
   kind: software
   body: >

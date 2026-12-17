@@ -46,7 +46,14 @@ extra_js: [live-lab]
 
             <section class="content-section nm-panel">
                 <h2>Recent Updates</h2>
-                {% include news-list.html limit=5 %}
+                {% include news-list.html limit=4 %}
+                {%- assign older_count = site.data.news | size | minus: 4 %}
+                {%- if older_count > 0 %}
+                <details class="news-older">
+                    <summary>Older updates <span class="news-older-count">({{ older_count }})</span></summary>
+                    {% include news-list.html offset=4 %}
+                </details>
+                {%- endif %}
             </section>
 
             <section class="content-section nm-panel">

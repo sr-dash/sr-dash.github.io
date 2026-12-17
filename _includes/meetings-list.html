@@ -1,0 +1,33 @@
+{%- comment -%}
+  Meetings from _data/meetings.yml, in file order. An item with `pub` takes its
+  title and link from _data/publications.yml; one without is written out in full.
+{%- endcomment -%}
+<ul class="meeting-list">
+    {%- for m in site.data.meetings %}
+    <li class="meeting">
+        <div class="meeting-head">
+            <h3 class="meeting-name">{{ m.name }}</h3>
+            <span class="meeting-when">{{ m.when }}{% if m.place %} · {{ m.place }}{% endif %}</span>
+            {%- if m.page %}
+            <a class="meeting-page" href="{{ m.page }}">My talk and poster</a>
+            {%- endif %}
+        </div>
+        <ul class="meeting-items">
+            {%- for it in m.items %}
+            {%- if it.pub %}
+            {%- assign pub = site.data.publications | where: "key", it.pub | first %}
+            {%- if pub %}
+            {%- assign slug = pub.key | remove: '.' | remove: ' ' %}
+            {%- assign first = pub.authors | first %}
+            <li><a href="/publications/#pub-{{ slug }}">{{ pub.title }}</a>
+                {%- unless first contains 'Dash' %} <span class="meeting-role">with {{ first | split: ',' | first }} et al.</span>{% endunless %}</li>
+            {%- endif %}
+            {%- else %}
+            <li>{{ it.title }}
+                <span class="meeting-role">{{ it.role }}{% if it.code %} {{ it.code }}{% endif %}{% if it.lead %} · with {{ it.lead }}{% endif %}</span></li>
+            {%- endif %}
+            {%- endfor %}
+        </ul>
+    </li>
+    {%- endfor %}
+</ul>

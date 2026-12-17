@@ -1,12 +1,16 @@
 {%- comment -%}
   Dated updates from _data/news.yml, newest first.
 
-  include.limit caps how many are shown; omit it for all of them. Sorting is on
+  include.limit caps how many are shown; omit it for all of them. include.offset
+  skips the newest few, so the home page can show the rest under "Older updates". Sorting is on
   the raw date string, which works because the dates are ISO — and the display
   stamp is normalised to the first of the month so Liquid's date filter can
   parse a YYYY-MM entry as readily as a full YYYY-MM-DD one.
 {%- endcomment -%}
 {%- assign items = site.data.news | sort: "date" | reverse -%}
+{%- if include.offset -%}
+  {%- assign items = items | slice: include.offset, items.size -%}
+{%- endif -%}
 {%- if include.limit -%}
   {%- assign items = items | slice: 0, include.limit -%}
 {%- endif -%}
