@@ -40,6 +40,17 @@ BIBSTEM_ALIAS = {
     "shin": "SHINE",
 }
 
+# A preprint keeps its arXiv bibcode as the key until ADS lists the journal
+# version, but once its journal fields name the journal, the badge should too.
+VENUE_SHORT = {
+    "The Astrophysical Journal": "ApJ",
+    "Monthly Notices of the Royal Astronomical Society": "MNRAS",
+    "Geophysical Research Letters": "GRL",
+    "Astronomy & Astrophysics": "A&A",
+    "Solar Physics": "SoPh",
+    "Research Notes of the AAS": "RNAAS",
+}
+
 LATEX_LITERALS = {
     "textquoteright": "\u2019", "textquoteleft": "\u2018",
     "textquotedblright": "\u201d", "textquotedblleft": "\u201c",
@@ -121,6 +132,8 @@ def decode_latex(value: str) -> str:
 def short_venue(key: str, venue: str) -> str:
     """A badge-sized label for the venue, from the bibcode where possible."""
     stem = key[4:9].replace(".", "").strip() if re.match(r"^\d{4}\S", key) else ""
+    if stem == "arXiv" and venue in VENUE_SHORT:
+        return VENUE_SHORT[venue]
     if stem:
         return BIBSTEM_ALIAS.get(stem, stem)
     # No usable bibcode: initials of the significant words in the venue name.

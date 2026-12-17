@@ -36,12 +36,14 @@
 - key: "2026arXiv261200196D"
   kind: "article"
   title: "Thermodynamic Sensitivity of Coronal Forbidden-Line Magnetometry: DKIST/Cryo-NIRSP Spectropolarimetry and Global MHD Modeling"
-  venue: "arXiv e-prints"
-  short_venue: "arXiv"
+  venue: "The Astrophysical Journal"
+  short_venue: "ApJ"
   abstract: "The polarization of optically thin forbidden emission lines encodes magnetic information of the diffuse solar corona through signals jointly shaped by field geometry, plasma thermodynamics, and the line-of-sight distribution of the emitting plasma. We investigate this dependence using off-limb full-Stokes observations of Fe XIII 1074.7 nm, alongside spectroscopic Fe XIII 1079.8 nm observations, acquired with DKIST/Cryo-NIRSP on 2024 March 23. We compare these observations with polarized emission synthesized from a steady-state global magnetohydrodynamic simulation developed for the 2024 April 8 total solar eclipse modeling campaign. SDO/AIA differential emission measures and the Fe XIII 1074.7/1079.8 nm intensity ratio provide complementary thermal and density constraints. The synthesized emission broadly reproduces the projected coronal morphology, although the model increasingly underestimates emission measure and electron density with height. The baseline synthesis fails to reproduce the distribution of apparent magnetic field polarities inferred from the observed circular polarization. In controlled thermodynamic sensitivity experiments that leave the magnetic field unchanged, rescaling the model density and temperature improves agreement with the observed polarity distribution and linear polarization fraction, while the inferred longitudinal-field amplitude remains underestimated. Thermodynamic changes can thus reverse the inferred polarity by altering the emissivity weighting of opposite-polarity regions along the line of sight. This underscores how DKIST spectropolarimetry alongside independent plasma diagnostics can provide a stringent test of global coronal models."
   year: "2026"
-  pages: "arXiv:2612.00196"
-  doi: "10.48550/arXiv.2612.00196"
+  volume: "1013"
+  number: "2"
+  pages: "199"
+  doi: "10.3847/1538-4357/aec4d0"
   adsurl: "https://scixplorer.org/abs/2026arXiv261200196D"
   citations: 0
   authors:

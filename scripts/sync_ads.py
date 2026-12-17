@@ -182,6 +182,36 @@ def inject_citation_counts(bibtex: str, counts: dict[str, int]) -> str:
     return inject_field(bibtex, "citation_count", counts, "refreshed counts")
 
 
+def norm_title(title: str) -> str:
+    """Letters and digits only, so ADS's and the file's spellings compare equal."""
+    return re.sub(r"[^a-z0-9]", "", bib_to_data.decode_latex(title or "").lower())
+
+
+def replace_blocks(body: str, swaps: dict[str, str], token: str) -> str:
+    """Swap whole entries: old bibcode -> the BibTeX ADS exports for the new one.
+
+    This is how a preprint becomes its journal version. ADS gives the journal
+    paper its own bibcode, so without the swap the published record would be
+    appended next to the arXiv one and the paper would be listed twice.
+    """
+    exported = fetch_bibtex(list(swaps.values()), token)
+    fresh = {}
+    for block in re.split(r"(?=@[A-Za-z]+\{)", exported):
+        m = re.match(r"@[A-Za-z]+\{([^,]+),", block.strip())
+        if m:
+            fresh[m[1]] = block.strip()
+    out = []
+    for block in re.split(r"(?=@[A-Za-z]+\{)", body):
+        m = re.match(r"@[A-Za-z]+\{([^,]+),", block.strip())
+        new_code = swaps.get(m[1]) if m else None
+        if new_code and new_code in fresh:
+            print(f"      ~ {m[1]} -> {new_code}  (preprint replaced by the published record)")
+            out.append(fresh[new_code] + "\n\n")
+        else:
+            out.append(block)
+    return "".join(out)
+
+
 def existing_bibcodes(text: str) -> list[str]:
     return re.findall(r"@[A-Za-z]+\{([^,]+),", text)
 
@@ -401,10 +431,23 @@ def main() -> int:
     for b in missing:
         print(f"      ? {b}  (kept, count left as-is)")
 
+    # A record whose title is already in the file is the same paper under
+    # another bibcode: the journal version of a preprint, or the preprint of a
+    # paper the file already has. The first replaces the arXiv entry; the
+    # second is ignored. Either way the paper is listed once.
+    by_title = {norm_title(e["title"]): e["key"] for e in entries}
+    upgrades: dict[str, str] = {}
+
     def is_new(r):
-        return (r["bibcode"] not in have
-                and r["bibcode"] not in excluded
-                and r.get("doctype", "article") in KEEP_DOCTYPES)
+        if (r["bibcode"] in have or r["bibcode"] in excluded
+                or r.get("doctype", "article") not in KEEP_DOCTYPES):
+            return False
+        old_key = by_title.get(norm_title((r.get("title") or [""])[0]))
+        if old_key:
+            if "arXiv" in old_key and "arXiv" not in r["bibcode"]:
+                upgrades[old_key] = r["bibcode"]
+            return False
+        return True
 
     new_records = [r for r in found if is_new(r)]
     print(f"  ORCID search found {len(found)} records, {len(new_records)} not already in the file")
@@ -463,6 +506,10 @@ def main() -> int:
         new_records += [r for r, _, _ in coauthor_new]
 
     body = old[old.index("@"):] if "@" in old else ""
+
+    if upgrades:
+        body = replace_blocks(body, upgrades, token)
+        counts, abstracts = metadata_for(existing_bibcodes(body), token)
 
     # Refresh counts and abstracts for what is already there, leaving entries
     # ADS has no record of alone.
