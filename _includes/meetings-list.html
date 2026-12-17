@@ -1,33 +1,108 @@
 {%- comment -%}
-  Meetings from _data/meetings.yml, in file order. An item with `pub` takes its
-  title and link from _data/publications.yml; one without is written out in full.
+  Past conferences and meetings, newest first.
+
+  Two sources, merged here so that neither needs the other edited:
+    _data/meetings_ads.yml  generated from the ADS abstracts on every sync
+    _data/meetings.yml      hand-kept: places, pages, renames, and meetings or
+                            abstracts ADS does not list yet
+  A hand entry whose id matches a generated meeting adds to it; any other
+  hand entry is a meeting of its own. A hand abstract whose title ADS already
+  lists is skipped, so nothing shows twice once ADS catches up.
+
+  assets/js/meetings.js adds the series filter and folds all but the newest
+  few; without it every meeting is listed.
 {%- endcomment -%}
-<ul class="meeting-list">
-    {%- for m in site.data.meetings %}
-    <li class="meeting">
-        <div class="meeting-head">
-            <h3 class="meeting-name">{{ m.name }}</h3>
-            <span class="meeting-when">{{ m.when }}{% if m.place %} · {{ m.place }}{% endif %}</span>
-            {%- if m.page %}
-            <a class="meeting-page" href="{{ m.page }}">My talk and poster</a>
-            {%- endif %}
-        </div>
-        <ul class="meeting-items">
-            {%- for it in m.items %}
-            {%- if it.pub %}
-            {%- assign pub = site.data.publications | where: "key", it.pub | first %}
-            {%- if pub %}
-            {%- assign slug = pub.key | remove: '.' | remove: ' ' %}
-            {%- assign first = pub.authors | first %}
-            <li><a href="/publications/#pub-{{ slug }}">{{ pub.title }}</a>
-                {%- unless first contains 'Dash' %} <span class="meeting-role">with {{ first | split: ',' | first }} et al.</span>{% endunless %}</li>
-            {%- endif %}
-            {%- else %}
-            <li>{{ it.title }}
-                <span class="meeting-role">{{ it.role }}{% if it.code %} {{ it.code }}{% endif %}{% if it.lead %} · with {{ it.lead }}{% endif %}</span></li>
-            {%- endif %}
-            {%- endfor %}
-        </ul>
+{%- assign ads = site.data.meetings_ads -%}
+{%- assign hand = site.data.meetings -%}
+{%- capture ads_ids %}|{% for m in ads %}{{ m.id }}|{% endfor %}{% endcapture -%}
+{%- assign extra = "" | split: "" -%}
+{%- for h in hand -%}
+  {%- capture needle %}|{{ h.id }}|{% endcapture -%}
+  {%- unless ads_ids contains needle -%}{%- assign extra = extra | push: h -%}{%- endunless -%}
+{%- endfor -%}
+{%- assign meetings = ads | concat: extra | sort: "date" | reverse -%}
+
+{%- assign n_agu = 0 -%}{%- assign n_aas = 0 -%}{%- assign n_other = 0 -%}{%- assign n_items = 0 -%}
+{%- for m in meetings -%}
+  {%- if m.series == "AGU" -%}{%- assign n_agu = n_agu | plus: 1 -%}
+  {%- elsif m.series == "AAS" or m.series == "SPD" -%}{%- assign n_aas = n_aas | plus: 1 -%}
+  {%- else -%}{%- assign n_other = n_other | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+{%- assign oldest = meetings | last -%}
+
+<div class="mtg-tools">
+    <div class="mtg-filters" role="group" aria-label="Show meetings from">
+        <button type="button" data-family="all" aria-pressed="true">All <span>{{ meetings.size }}</span></button>
+        {%- if n_agu > 0 %}<button type="button" data-family="agu" aria-pressed="false">AGU <span>{{ n_agu }}</span></button>{% endif %}
+        {%- if n_aas > 0 %}<button type="button" data-family="aas" aria-pressed="false">AAS &amp; SPD <span>{{ n_aas }}</span></button>{% endif %}
+        {%- if n_other > 0 %}<button type="button" data-family="other" aria-pressed="false">Other <span>{{ n_other }}</span></button>{% endif %}
+    </div>
+    <p class="mtg-stats">Since {{ oldest.date | slice: 0, 4 }}</p>
+</div>
+
+<ol class="mtg-list" data-limit="5">
+    {%- for m in meetings %}
+    {%- capture needle %}|{{ m.id }}|{% endcapture %}
+    {%- assign from_ads = false %}{% if ads_ids contains needle %}{% assign from_ads = true %}{% endif %}
+    {%- assign o = hand | where: "id", m.id | first %}
+    {%- assign series = o.series | default: m.series %}
+    {%- if series == "AGU" %}{% assign family = "agu" %}{% elsif series == "AAS" or series == "SPD" %}{% assign family = "aas" %}{% else %}{% assign family = "other" %}{% endif %}
+
+    {%- comment -%} The abstracts to show: ADS's, then hand ones ADS lacks. {%- endcomment -%}
+    {%- assign ads_items = "" | split: "" %}
+    {%- if from_ads %}{% assign ads_items = m.items %}{% endif %}
+    {%- capture ads_titles %}|{% for i in ads_items %}{{ i.title | downcase | strip }}|{% endfor %}{% endcapture %}
+    {%- assign hand_items = "" | split: "" %}
+    {%- for i in o.items %}
+      {%- capture t %}|{{ i.title | downcase | strip }}|{% endcapture %}
+      {%- unless ads_titles contains t %}{% assign hand_items = hand_items | push: i %}{% endunless %}
+    {%- endfor %}
+    {%- assign items = ads_items | concat: hand_items %}
+
+    {%- assign talks = items | where: "kind", "talk" | size %}
+    {%- assign posters = items | where: "kind", "poster" | size %}
+    {%- assign others = items.size | minus: talks | minus: posters %}
+    <li class="mtg" data-family="{{ family }}">
+        <details{% if forloop.first %} open{% endif %}>
+            <summary>
+                <span class="mtg-date">{% if m.date.size == 7 %}{{ m.date | append: "-01" | date: "%b %Y" }}{% else %}{{ m.date }}{% endif %}</span>
+                <span class="mtg-tag mtg-tag--{{ family }}">{{ series }}</span>
+                <span class="mtg-name">{{ o.name | default: m.name }}{% if o.place %}<span class="mtg-place"> · {{ o.place }}</span>{% endif %}</span>
+                <span class="mtg-sum">
+                    {%- capture parts -%}
+                    {%- if talks == 1 %}Talk|{% elsif talks > 1 %}{{ talks }} talks|{% endif -%}
+                    {%- if posters == 1 %}Poster|{% elsif posters > 1 %}{{ posters }} posters|{% endif -%}
+                    {%- if others == 1 %}Abstract|{% elsif others > 1 %}{{ others }} abstracts|{% endif -%}
+                    {%- endcapture -%}
+                    {{- parts | split: "|" | join: " · " -}}
+                </span>
+            </summary>
+            <div class="mtg-body">
+                <ul class="mtg-items">
+                    {%- for i in items %}
+                    <li>
+                        {%- if i.key %}
+                        <a href="/publications/#pub-{{ i.key | remove: '.' | remove: ' ' }}">{{ i.title }}</a>
+                        {%- else %}
+                        <span class="mtg-title">{{ i.title }}</span>
+                        {%- endif %}
+                        <span class="mtg-meta">
+                            {%- capture meta -%}
+                            {%- if i.kind != "abstract" %}{{ i.kind | capitalize }}|{% endif -%}
+                            {%- if i.code %}{{ i.code }}|{% endif -%}
+                            {%- if i.lead %}with {{ i.lead }} et al.|{% endif -%}
+                            {%- endcapture -%}
+                            {{- meta | split: "|" | join: " · " -}}
+                        </span>
+                    </li>
+                    {%- endfor %}
+                </ul>
+                {%- if o.page %}
+                <a class="mtg-page" href="{{ o.page }}">Talk, poster and demos <span aria-hidden="true">&rarr;</span></a>
+                {%- endif %}
+            </div>
+        </details>
     </li>
     {%- endfor %}
-</ul>
+</ol>
+<button type="button" class="mtg-more" hidden></button>
